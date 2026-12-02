@@ -1,0 +1,84 @@
+import tensorflow as tf
+print("TensorFlow Version:", tf.__version__)
+
+# 2. Creating Tensors
+
+# a) Scalar Tensor (0-D)
+a = tf.constant(5)
+print(a)
+
+# b) Vector Tensor (1-D)
+b = tf.constant([1, 2, 3, 4])
+print(b)
+
+# c) Matrix Tensor (2-D)
+c = tf.constant([[1, 2], [3, 4]])
+print(c)
+
+# d) Tensor with Specific Data Type
+d = tf.constant([1, 2, 3], dtype=tf.float32)
+print(d)
+
+# 3. Tensor Attributes
+x = tf.constant([[10, 20], [30, 40]])
+print("Shape:", x.shape)
+print("Data Type:", x.dtype)
+print("Rank (Dimensions):", tf.rank(x))
+
+# 4. Basic Arithmetic Operations on Tensors
+a = tf.constant([2, 4, 6])
+b = tf.constant([1, 3, 5])
+
+# Addition
+print("Addition:", tf.add(a, b))
+
+# Subtraction
+print("Subtraction:", tf.subtract(a, b))
+
+# Multiplication
+print("Multiplication:", tf.multiply(a, b))
+
+# Division
+print("Division:", tf.divide(a, b))
+
+# 5. Matrix Operations
+
+# a) Matrix Multiplication
+m1 = tf.constant([[1, 2], [3, 4]])
+m2 = tf.constant([[5, 6], [7, 8]])
+result = tf.matmul(m1, m2)
+print("Matrix Multiplication:\n", result)
+
+# b) Transpose of a Matrix
+transpose = tf.transpose(m1)
+print("Transpose:\n", transpose)
+
+# 6. Tensor Reshaping
+x = tf.constant([1, 2, 3, 4, 5, 6])
+reshaped = tf.reshape(x, (2, 3))
+print("Reshaped Tensor:\n", reshaped)
+
+# 7. Tensor Conversion (NumPy ↔ Tensor)
+import numpy as np
+
+# NumPy to Tensor
+np_array = np.array([10, 20, 30])
+tensor = tf.convert_to_tensor(np_array)
+print("Tensor:", tensor)
+
+# Tensor to NumPy
+print("NumPy Array:", tensor.numpy())
+
+# 8. Variables in TensorFlow 2
+v = tf.Variable([1.0, 2.0, 3.0])
+print("Initial Variable:", v)
+
+v.assign([4.0, 5.0, 6.0])
+print("Updated Variable:", v)
+
+# 9. Simple Example: Tensor Operations Using tf.function
+@tf.function
+def tensor_add(x, y):
+    return x + y
+
+print(tensor_add(tf.constant(10), tf.constant(20)))
